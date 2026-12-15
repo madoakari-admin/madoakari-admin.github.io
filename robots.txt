@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://madoakari.synto.co.jp/sitemap.xml

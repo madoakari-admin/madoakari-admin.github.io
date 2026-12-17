@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="窓灯（MADOAKARI）の寄付活動。写真・動画の支援購入額の20%を、鹿児島県内のこども食堂を支えるNPO法人かごしまこども食堂支援センターたくしてへ寄付します。同窓会の思い出が、地域の子どもたちの食卓につながる仕組みです。" />
+<link rel="icon" type="image/png" href="favicon.png" />
+<link rel="canonical" href="https://madoakari.synto.co.jp/donation.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="窓灯 MADOAKARI" />
+<meta property="og:title" content="寄付活動について｜窓灯 MADOAKARI" />
+<meta property="og:description" content="写真・動画の支援購入額の20%を、NPO法人かごしまこども食堂支援センターたくしてへ。同窓会の思い出が、地域の子どもたちの食卓につながります。" />
+<meta property="og:url" content="https://madoakari.synto.co.jp/donation.html" />
+<meta property="og:image" content="https://madoakari.synto.co.jp/favicon.png" />
+<meta name="twitter:card" content="summary" />
+<title>寄付活動について｜窓灯 MADOAKARI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#16233c; --navy-2:#0e1830; --amber:#e8862e; --amber-soft:#f5b25e;
+    --bg:#fdfcf9; --surface:#ffffff; --ink:#232a38; --muted:#5c6577;
+    --line:#e6e1d6; --band:#f6f1e7; --on-navy:#f3ecdf; --on-navy-muted:#b9c2d6;
+    --serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+    --sans:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#101827; --surface:#182238; --ink:#ece7da; --muted:#a7b0c2;
+           --line:#2a3752; --band:#141f36; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important;animation:none!important} }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+       line-height:1.85;font-size:16px;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 22px}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.45;margin:0}
+  p{margin:0}
+
+  header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--navy-2) 92%,transparent);
+         backdrop-filter:blur(8px);color:var(--on-navy)}
+  .bar{display:flex;align-items:center;gap:18px;min-height:56px}
+  .brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;padding:8px 0}
+  .brand .kanji{font-family:var(--serif);font-size:22px;letter-spacing:.35em;font-weight:700}
+  .brand .latin{font-size:10px;letter-spacing:.42em;color:var(--amber-soft)}
+  nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+  nav a{text-decoration:none;font-size:13.5px;padding:10px;color:var(--on-navy-muted)}
+  nav a:hover,nav a[aria-current="page"]{color:#fff}
+  nav a.cta{color:var(--navy-2);background:var(--amber-soft);border-radius:999px;
+            padding:8px 16px;font-weight:700;margin-left:6px;align-self:center}
+  @media (max-width:640px){ nav a:not(.cta):not([aria-current="page"]){display:none} }
+
+  .hero{background:linear-gradient(180deg,var(--navy-2) 0%,var(--navy) 78%,#1d2c4a 100%);
+        color:var(--on-navy);overflow:hidden}
+  .hero-in{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;
+           padding-top:64px;padding-bottom:72px}
+  .hero .place{font-size:13px;letter-spacing:.3em;color:var(--amber-soft);margin-bottom:18px}
+  .hero h1{font-size:clamp(30px,5vw,48px);letter-spacing:.04em}
+  .hero h1 .accent{color:var(--amber-soft)}
+  .hero .lead{margin-top:22px;color:var(--on-navy-muted);max-width:34em;font-size:16.5px}
+  .hero .lead strong{color:var(--on-navy)}
+  .window-art{justify-self:center;width:min(300px,78vw)}
+  .window-art svg{display:block;width:100%;height:auto;filter:drop-shadow(0 24px 48px rgba(0,0,0,.45))}
+  @media (max-width:760px){
+    .hero-in{grid-template-columns:1fr;padding-top:44px;padding-bottom:56px;gap:40px}
+    .window-art{width:min(240px,70vw)}
+  }
+
+  section{padding:76px 0}
+  .sec-head{margin-bottom:38px;max-width:44em}
+  .sec-head .kicker{font-size:12px;letter-spacing:.34em;color:var(--amber);font-weight:700;margin-bottom:10px}
+  .sec-head h2{font-size:clamp(24px,3.6vw,34px)}
+  .sec-head p{margin-top:14px;color:var(--muted)}
+  .band{background:var(--band)}
+
+  .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .flow .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:30px 28px}
+  .flow .no{font-family:var(--serif);color:var(--amber);font-size:14px;letter-spacing:.2em;margin-bottom:12px}
+  .flow h3{font-size:19px;margin-bottom:10px}
+  .flow p{color:var(--muted);font-size:14.5px}
+  .flow .arrow{align-self:center;text-align:center;color:var(--amber);font-size:22px}
+  @media (max-width:760px){ .flow{grid-template-columns:1fr} }
+
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .plan{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:30px 28px;text-align:center}
+  .plan .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.18em;
+             color:var(--amber);border:1px solid var(--amber-soft);border-radius:999px;
+             padding:3px 12px;margin-bottom:16px}
+  .plan h3{font-size:18px;margin-bottom:8px}
+  .plan .price{font-family:var(--serif);font-size:32px;line-height:1.3}
+  .plan .give{margin-top:12px;padding-top:14px;border-top:1px dashed var(--line);
+              color:var(--muted);font-size:14px}
+  .plan .give strong{color:var(--amber);font-family:var(--serif);font-size:20px}
+  .plans-note{margin-top:20px;color:var(--muted);font-size:13.5px}
+  @media (max-width:760px){ .plans{grid-template-columns:1fr} }
+
+  .about{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:start}
+  .about .body p{color:var(--muted);margin-bottom:16px;max-width:40em}
+  .about .body p strong{color:var(--ink)}
+  .facts{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px}
+  .facts dl{margin:0}
+  .facts dt{font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--amber);margin-top:18px}
+  .facts dt:first-child{margin-top:0}
+  .facts dd{margin:4px 0 0;font-size:15px}
+  @media (max-width:760px){ .about{grid-template-columns:1fr;gap:30px} }
+
+  .story{max-width:42em}
+  .story p{color:var(--muted);margin-bottom:18px;font-size:16.5px}
+  .story p strong{color:var(--ink)}
+  .story .closing{font-family:var(--serif);font-size:21px;color:var(--ink);line-height:1.7;margin-top:28px}
+  .story .closing .accent{color:var(--amber)}
+
+  .report{background:var(--surface);border:1px dashed var(--amber-soft);border-radius:18px;
+          padding:36px 32px;text-align:center}
+  .report .badge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.18em;
+                 color:var(--amber);border:1px solid var(--amber-soft);border-radius:999px;
+                 padding:3px 14px;margin-bottom:16px}
+  .report h3{font-size:20px;margin-bottom:10px}
+  .report p{color:var(--muted);font-size:14.5px;max-width:36em;margin:0 auto}
+  .report ul{list-style:none;margin:24px auto 0;padding:0;display:flex;flex-wrap:wrap;
+             gap:10px;justify-content:center}
+  .report li{border:1px solid var(--line);border-radius:999px;padding:8px 18px;
+             font-size:14px;color:var(--muted)}
+
+  .contact{text-align:center;padding:88px 0 76px}
+  .contact h2{font-size:clamp(25px,4vw,36px)}
+  .contact p{color:var(--muted);margin:18px auto 32px;max-width:36em}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;
+       padding:12px 26px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px}
+  .btn-amber{background:var(--amber);color:#fff}
+  .btn-amber:hover{background:#d2761f}
+  .contact .mail{font-size:15px;margin-top:18px;color:var(--muted)}
+  .contact .mail a{color:var(--amber);font-weight:700;text-decoration:none}
+
+  footer{background:var(--navy-2);color:var(--on-navy-muted);padding:44px 0 36px;font-size:13.5px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:18px 36px;align-items:baseline}
+  footer .brand .kanji{font-size:18px}
+  footer nav{margin-left:0}
+  footer .copy{margin-left:auto}
+  @media (max-width:640px){ footer .copy{margin-left:0} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="./" aria-label="窓灯 MADOAKARI トップへ">
+      <span class="kanji">窓灯</span><span class="latin">MADOAKARI</span>
+    </a>
+    <nav aria-label="メニュー">
+      <a href="./#services">できること</a>
+      <a href="./#day">当日の流れ</a>
+      <a href="./#price">料金の目安</a>
+      <a href="./donation.html" aria-current="page">寄付活動</a>
+      <a href="./#restaurant">飲食店の方へ</a>
+      <a class="cta" href="./#contact">相談する</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <p class="place">寄付活動について</p>
+      <h1>思い出を持ち帰ることが、<br /><span class="accent">誰かの食卓につながる。</span></h1>
+      <p class="lead">
+        窓灯では、同窓会当日の写真・動画の支援購入額の<strong>20%</strong>を、
+        鹿児島県内のこども食堂を支える
+        <strong>NPO法人かごしまこども食堂支援センターたくして</strong>へ寄付します。
+        久しぶりに集まった夜の思い出が、地域の子どもたちの食卓につながる仕組みです。
+      </p>
+    </div>
+    <div class="window-art" aria-hidden="true">
+      <svg viewBox="0 0 320 400" role="img" aria-label="夕日の窓">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2b3a63"/>
+            <stop offset=".42" stop-color="#8a4a63"/>
+            <stop offset=".72" stop-color="#e07b39"/>
+            <stop offset="1" stop-color="#f7b955"/>
+          </linearGradient>
+          <radialGradient id="sun" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#ffe9b8"/>
+            <stop offset=".7" stop-color="#ffc46b"/>
+            <stop offset="1" stop-color="#ff9d45"/>
+          </radialGradient>
+        </defs>
+        <rect x="14" y="10" width="292" height="380" rx="6" fill="#0b1428"/>
+        <rect x="30" y="26" width="260" height="348" fill="url(#sky)"/>
+        <circle cx="160" cy="268" r="58" fill="url(#sun)"/>
+        <path d="M30 316 Q110 282 190 306 T290 300 V374 H30 Z" fill="#3a2c4e" opacity=".85"/>
+        <path d="M30 342 Q130 316 290 338 V374 H30 Z" fill="#241a38"/>
+        <g fill="#0b1428">
+          <rect x="152" y="26" width="16" height="348"/>
+          <rect x="30" y="140" width="260" height="14"/>
+          <rect x="30" y="258" width="260" height="14"/>
+        </g>
+        <rect x="14" y="10" width="292" height="380" rx="6" fill="none" stroke="#46587c" stroke-width="3"/>
+        <g fill="#ffe9b8">
+          <circle cx="72" cy="66" r="2.4"/><circle cx="118" cy="44" r="1.8"/>
+          <circle cx="238" cy="58" r="2.2"/><circle cx="268" cy="102" r="1.7"/>
+          <circle cx="58" cy="112" r="1.6"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">仕組み</p>
+        <h2>支援購入の20%が、寄付になります。</h2>
+        <p>同窓会の最後に、会場のQRコードから当日の写真・動画を購入できます。その購入金額の20%を、窓灯がまとめて寄付先へお届けします。購入する方に、寄付のための追加負担はありません。</p>
+      </div>
+      <div class="flow">
+        <div class="card">
+          <p class="no">一</p>
+          <h3>思い出を持ち帰る</h3>
+          <p>参加者は当日の写真・動画を支援購入として持ち帰ります。コピーして同級生と分け合うことも前提の、気軽な仕組みです。</p>
+        </div>
+        <div class="card">
+          <p class="no">二</p>
+          <h3>20%を寄付へ</h3>
+          <p>購入金額の20%を寄付分として集計し、窓灯から寄付先へお届けします。集まった金額と寄付の結果は、このページで報告します。</p>
+        </div>
+        <div class="card">
+          <p class="no">三</p>
+          <h3>子どもたちの食卓へ</h3>
+          <p>寄付は、県内のこども食堂を支える活動に使われます。再会の夜の笑顔が、地域の子どもたちの食事と居場所につながります。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">支援購入プラン</p>
+        <h2>持ち帰る分だけ、寄付も増えます。</h2>
+      </div>
+      <div class="plans">
+        <div class="plan">
+          <span class="tag">写真</span>
+          <h3>写真のみ</h3>
+          <p class="price">1,000円</p>
+          <p class="give">うち寄付 <strong>200円</strong></p>
+        </div>
+        <div class="plan">
+          <span class="tag">写真＋動画</span>
+          <h3>写真＋動画</h3>
+          <p class="price">2,000円</p>
+          <p class="give">うち寄付 <strong>400円</strong></p>
+        </div>
+        <div class="plan">
+          <span class="tag">しっかり応援</span>
+          <h3>しっかり応援</h3>
+          <p class="price">10,000円</p>
+          <p class="give">うち寄付 <strong>2,000円</strong></p>
+        </div>
+      </div>
+      <p class="plans-note">※ プラン内容・価格は開催により変わる場合があります。寄付割合は購入金額の20%です。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">寄付先のご紹介</p>
+        <h2>NPO法人かごしまこども食堂支援センターたくして</h2>
+      </div>
+      <div class="about">
+        <div class="body">
+          <p>
+            「たくして」は、鹿児島市を拠点に、<strong>鹿児島県内約140か所のこども食堂の運営を支援</strong>しているNPO法人です。
+            個々のこども食堂が活動を続けられるよう、企業や団体から寄せられた食品・日用品や資金を各食堂へつなぐ、
+            中間支援の役割を担っています。
+          </p>
+          <p>
+            こども食堂は、子どもたちが無料または低額で食事をとれるだけでなく、地域の大人と顔を合わせ、
+            ほっとできる居場所でもあります。その居場所を県内各地で支える「たくして」の活動に、
+            窓灯の寄付をお届けします。
+          </p>
+        </div>
+        <div class="facts">
+          <dl>
+            <dt>団体名</dt>
+            <dd>NPO法人かごしまこども食堂支援センターたくして</dd>
+            <dt>拠点</dt>
+            <dd>鹿児島市</dd>
+            <dt>活動</dt>
+            <dd>鹿児島県内約140か所のこども食堂の運営支援</dd>
+            <dt>窓灯からの寄付</dt>
+            <dd>写真・動画の支援購入額の20%</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">窓灯の想い</p>
+        <h2>あの日の続きが、誰かの今日につながる。</h2>
+      </div>
+      <div class="story">
+        <p>
+          同窓会は、久しぶりに集まって、笑って、またそれぞれの日常へ帰っていく夜です。
+          その夜に撮った写真を見返すたびに、「あの日は楽しかった」と思い出せる。
+          窓灯は、その思い出づくりをお手伝いしています。
+        </p>
+        <p>
+          せっかくなら、その思い出が自分たちだけのものではなく、
+          <strong>地域の子どもたちの食卓にもつながる</strong>形にしたい。
+          写真・動画の支援購入に寄付を組み込んだのは、そんな考えからです。
+        </p>
+        <p>
+          大きな金額ではありません。一人ひとりの「持ち帰りたい」という気持ちの20%が集まって、
+          こども食堂を支える力になります。参加者のみなさんの思い出と一緒に、少しだけ地域へ還す。
+          それが窓灯の寄付活動です。
+        </p>
+        <p class="closing">あの日の続き、またここで。<br />そして、その灯りが<span class="accent">誰かの食卓</span>にも。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="report">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">結果報告</p>
+        <h2>寄付の結果は、ここで報告します。</h2>
+      </div>
+      <div class="report">
+        <span class="badge">準備中</span>
+        <h3>最初の寄付結果を、まもなく掲載します</h3>
+        <p>
+          寄付を実施したら、開催ごとの支援購入金額、寄付額、寄付日をこの欄で報告します。
+          集まったお金がどこへ届いたか、誰でも確認できる形にしていきます。
+        </p>
+        <ul aria-label="報告予定の項目">
+          <li>開催日</li>
+          <li>支援購入金額</li>
+          <li>寄付額（20%）</li>
+          <li>寄付日</li>
+          <li>寄付先</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact">
+    <div class="wrap">
+      <h2>同窓会の相談は、こちらから。</h2>
+      <p>寄付活動についてのご質問も、同窓会のご相談も、まずは気軽にどうぞ。</p>
+      <a class="btn btn-amber" href="./#contact">窓灯に相談する</a>
+      <p class="mail">メールでも受け付けています：<a href="mailto:madoakari-info@synto.co.jp">madoakari-info@synto.co.jp</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="./"><span class="kanji">窓灯</span><span class="latin">MADOAKARI</span></a>
+    <nav aria-label="フッターメニュー">
+      <a href="./">トップ</a>
+      <a href="./donation.html" aria-current="page">寄付活動</a>
+      <a href="./#faq">よくある質問</a>
+      <a href="./#contact">相談する</a>
+    </nav>
+    <p class="copy">運営：有限会社新都環境設計（鹿児島）</p>
+  </div>
+</footer>
+
+</body>
+</html>

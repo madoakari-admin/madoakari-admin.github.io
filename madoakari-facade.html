@@ -28,13 +28,15 @@ html,body{margin:0;height:100%;overflow:hidden;background:#160d06;font-family:"H
 .opts{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .opt{padding:11px 0;border:1px solid rgba(255,214,145,.45);border-radius:999px;background:rgba(255,240,205,.06);color:#fff3d6;font-family:inherit;font-size:15px;cursor:pointer}
 .opt.sel{background:linear-gradient(180deg,#9a682b,#684114);border-color:rgba(255,224,166,.9)}
+.reset{display:block;margin:14px auto 0;padding:10px 22px;border:1px solid rgba(255,214,145,.45);border-radius:999px;background:transparent;color:#ffe9bd;font-family:inherit;font-size:13px;letter-spacing:.18em;text-indent:.18em;cursor:pointer}
+*{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 </style>
 </head>
 <body>
 <div class="wood">
 <button class="hidden" id="adjust" style="left:0" aria-label="管理者用 窓数調整"></button>
 <button class="hidden" id="off" style="right:0" aria-label="管理者用 灯りを消す"></button>
-<div class="panel" id="panel"><div class="panel-title">窓の数</div><div class="opts" id="opts"></div></div>
+<div class="panel" id="panel"><div class="panel-title">窓の数</div><div class="opts" id="opts"></div><button class="reset" id="reset">灯りを全部消す</button></div>
 <div class="inner"><div class="moon"></div><div class="title">窓灯</div><div class="sub">MADOAKARI</div><div class="grid" id="g"></div><div class="roofs"></div></div>
 <button id="b" class="light-btn">灯りをひとつ</button>
 <div id="c" class="count">0 / 25</div>
@@ -62,10 +64,18 @@ function build(){
 });
 document.getElementById('adjust').onclick=()=>panel.classList.toggle('open');
 document.getElementById('off').onclick=()=>{if(n>0){n--;build()}};
-document.getElementById('b').onclick=async()=>{
+document.getElementById('reset').onclick=()=>{n=0;build();panel.classList.remove('open')};
+let wakeLock=null;
+async function keepAwake(){try{if(!wakeLock||wakeLock.released)wakeLock=await navigator.wakeLock?.request('screen')}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')keepAwake()});
+document.addEventListener('pointerdown',keepAwake);
+function lightOne(){
+  if(panel.classList.contains('open'))return;
   if(n<total){n++;build()}
-  try{await navigator.wakeLock?.request('screen')}catch(e){}
-};
+  keepAwake();
+}
+document.getElementById('b').onclick=lightOne;
+g.onclick=lightOne;
 build();
 </script>
 </body>

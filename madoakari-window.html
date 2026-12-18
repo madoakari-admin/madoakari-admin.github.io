@@ -116,6 +116,11 @@
 const w=document.getElementById('w');
 document.querySelectorAll('.panel button').forEach(b=>b.onclick=()=>{w.dataset.scene=b.dataset.s;document.querySelectorAll('.panel button').forEach(x=>x.classList.toggle('on',x===b))});
 
+</script>
+<script>
+// Rare events on random schedules, so a 30-60 min projection never shows a loop.
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function fire(sel){document.querySelectorAll(sel).forEach((el,i)=>{el.classList.remove('go');void el.offsetWidth;setTimeout(()=>el.classList.add('go'),i*900);});}
 function kunSpark(){const path=document.querySelector('.kun-trail path');if(!path)return;const L=path.getTotalLength();const wrap=document.querySelector('.wrap');let start=null;
  function step(ts){if(!start)start=ts;const t=(ts-start)/8000;if(t>1)return;const pt=path.getPointAtLength(L*Math.min(1,t*1.05));const d=document.createElement('div');d.style.cssText=`position:absolute;z-index:4;width:4px;height:4px;border-radius:50%;background:#ffe9b0;box-shadow:0 0 8px 3px rgba(255,190,100,.8);pointer-events:none;left:${pt.x/10}%;top:${pt.y/10}%;transition:all 1.6s ease-out;opacity:1`;wrap.appendChild(d);requestAnimationFrame(()=>{d.style.opacity='0';d.style.transform='translateY(14px) scale(.3)'});setTimeout(()=>d.remove(),1700);setTimeout(()=>requestAnimationFrame(step),90);}
  requestAnimationFrame(step);}
@@ -129,11 +134,6 @@ function kunPathFly(){const kun=document.querySelector('.kun'),path=document.que
   requestAnimationFrame(step);}
  requestAnimationFrame(step);}
 const _fire2=fire;fire=function(sel){_fire2(sel);if(sel.includes('.kun'))kunPathFly();};
-</script>
-<script>
-// Rare events on random schedules, so a 30-60 min projection never shows a loop.
-const rnd=(a,b)=>a+Math.random()*(b-a);
-function fire(sel){document.querySelectorAll(sel).forEach((el,i)=>{el.classList.remove('go');void el.offsetWidth;setTimeout(()=>el.classList.add('go'),i*900);});}
 function fireCar(){const cars=document.querySelectorAll('.car');const el=cars[Math.floor(Math.random()*cars.length)];const cls=['go-a','go-b','go-c'][Math.floor(Math.random()*3)];el.classList.remove('go-a','go-b','go-c');void el.offsetWidth;el.classList.add(cls);}
 setInterval(()=>{const hs=document.querySelectorAll('.house');for(let i=0;i<3;i++){const h=hs[Math.floor(Math.random()*hs.length)];h.classList.toggle('off');}},2000);
 function schedule(fn,min,max){setTimeout(()=>{fn();schedule(fn,min,max);},rnd(min,max)*1000);}

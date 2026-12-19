@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>窓灯｜灯る窓ファサード</title>
+<title>窓灯｜灯る窓ファサード 最後のひとつ試作</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#160d06;font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
@@ -28,6 +28,12 @@ html,body{margin:0;height:100%;overflow:hidden;background:#160d06;font-family:"H
 .opts{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .opt{padding:11px 0;border:1px solid rgba(255,214,145,.45);border-radius:999px;background:rgba(255,240,205,.06);color:#fff3d6;font-family:inherit;font-size:15px;cursor:pointer}
 .opt.sel{background:linear-gradient(180deg,#9a682b,#684114);border-color:rgba(255,224,166,.9)}
+.finale{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;pointer-events:none;opacity:0;transition:opacity 2.4s ease;z-index:5;background:radial-gradient(ellipse at 50% 55%,rgba(20,12,4,.18),rgba(20,12,4,.55) 78%)}
+.finale.show{opacity:1}
+.finale div{font-size:clamp(20px,4.2vw,38px);letter-spacing:.28em;text-indent:.28em;color:#fff3d6;text-shadow:0 0 18px rgba(255,190,90,.85),0 2px 10px rgba(0,0,0,.7);line-height:2}
+.finale small{display:block;font-size:clamp(10px,1.6vw,13px);letter-spacing:.42em;text-indent:.42em;opacity:.85}
+.exact{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:12px;color:#ffe9bd;font-size:13px;letter-spacing:.14em}
+.exact button{width:44px;padding:8px 0;border:1px solid rgba(255,214,145,.45);border-radius:999px;background:rgba(255,240,205,.06);color:#fff3d6;font-family:inherit;font-size:16px;cursor:pointer}
 .reset{display:block;margin:14px auto 0;padding:10px 22px;border:1px solid rgba(255,214,145,.45);border-radius:999px;background:transparent;color:#ffe9bd;font-family:inherit;font-size:13px;letter-spacing:.18em;text-indent:.18em;cursor:pointer}
 *{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 </style>
@@ -36,24 +42,24 @@ html,body{margin:0;height:100%;overflow:hidden;background:#160d06;font-family:"H
 <div class="wood">
 <button class="hidden" id="adjust" style="left:0" aria-label="管理者用 窓数調整"></button>
 <button class="hidden" id="off" style="right:0" aria-label="管理者用 灯りを消す"></button>
-<div class="panel" id="panel"><div class="panel-title">窓の数</div><div class="opts" id="opts"></div><button class="reset" id="reset">灯りを全部消す</button></div>
-<div class="inner"><div class="moon"></div><div class="title">窓灯</div><div class="sub">MADOAKARI</div><div class="grid" id="g"></div><div class="roofs"></div></div>
+<div class="panel" id="panel"><div class="panel-title">窓の数（確定人数ぴったり）</div><div class="opts" id="opts"></div><div class="exact"><button id="minus">−</button><span id="exactVal"></span><button id="plus">＋</button></div><button class="reset" id="reset">灯りを全部消す</button></div>
+<div class="inner"><div class="moon"></div><div class="finale" id="finale"><div>あの日の続き、またここで。<small>MADOAKARI</small></div></div><div class="title">窓灯</div><div class="sub">MADOAKARI</div><div class="grid" id="g"></div><div class="roofs"></div></div>
 <button id="b" class="light-btn">灯りをひとつ</button>
 <div id="c" class="count">0 / 25</div>
 </div>
 <script>
-const KEY='madoakari-facade-v1';
+const KEY='madoakari-facade-v2';
 let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
-let total=[5,10,15,20,25,30,35,40,45,50].includes(saved.total)?saved.total:25;
+let total=(Number.isInteger(saved.total)&&saved.total>=5&&saved.total<=50)?saved.total:25;
 let n=Math.min(Math.max(0,saved.n||0),total);
 const g=document.getElementById('g'),panel=document.getElementById('panel'),opts=document.getElementById('opts');
 function save(){try{localStorage.setItem(KEY,JSON.stringify({total,n}))}catch(e){}}
 function build(){
-  const rows=total/5;
+  const rows=Math.ceil(total/5);
   g.style.gridTemplateRows='repeat('+rows+',minmax(0,1fr))';
   g.innerHTML='';
   for(let i=0;i<total;i++){const d=document.createElement('div');d.className='cell'+(i<n?' on':'');g.appendChild(d)}
-  document.getElementById('c').textContent=n+' / '+total;
+  document.getElementById('c').textContent=n+' / '+total;document.getElementById('exactVal').textContent=total+' 窓';if(n<total)document.getElementById('finale').classList.remove('show');
   [...opts.children].forEach(b=>b.classList.toggle('sel',+b.dataset.v===total));
   save();
 }
@@ -65,6 +71,8 @@ function build(){
 document.getElementById('adjust').onclick=()=>panel.classList.toggle('open');
 document.getElementById('off').onclick=()=>{if(n>0){n--;build()}};
 document.getElementById('reset').onclick=()=>{n=0;build();panel.classList.remove('open')};
+document.getElementById('minus').onclick=()=>{if(total>5){total--;if(n>total)n=total;build();if(n>=total)document.getElementById('finale').classList.add('show')}};
+document.getElementById('plus').onclick=()=>{if(total<50){total++;build()}};
 let wakeLock=null;
 async function keepAwake(){try{if(!wakeLock||wakeLock.released)wakeLock=await navigator.wakeLock?.request('screen')}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')keepAwake()});
@@ -94,13 +102,24 @@ function lightOne(){
     target2.classList.add('pulse');
     cells2.forEach((c,i)=>{if(i<targetIndex)setTimeout(()=>{c.classList.add('pulse');setTimeout(()=>c.classList.remove('pulse'),450)},Math.abs(i-targetIndex)*70)});
     inner.classList.add('breathe');
-    setTimeout(()=>{target2.classList.remove('pulse');inner.classList.remove('breathe');animating=false},1100);
+    const isFinale=(n>=total);
+    if(isFinale){
+      setTimeout(()=>{
+        cells2.forEach((c,i)=>{setTimeout(()=>{c.classList.add('pulse');setTimeout(()=>c.classList.remove('pulse'),900)},Math.abs(i-targetIndex)*90)});
+        inner.classList.add('breathe');
+        setTimeout(()=>{document.getElementById('finale').classList.add('show')},700);
+        setTimeout(()=>{target2.classList.remove('pulse');inner.classList.remove('breathe');animating=false},2600);
+      },650);
+    }else{
+      setTimeout(()=>{target2.classList.remove('pulse');inner.classList.remove('breathe');animating=false},1100);
+    }
   },2150);
   keepAwake();
 }
 document.getElementById('b').onclick=lightOne;
 g.onclick=lightOne;
 build();
+if(n>=total)document.getElementById('finale').classList.add('show');
 </script>
 </body>
 </html>

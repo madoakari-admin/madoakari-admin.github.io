@@ -83,8 +83,10 @@
   .revision{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);
             color:var(--muted);font-size:13.5px}
   footer{background:var(--navy-2);color:var(--on-navy-muted);padding:40px 0 32px;font-size:13.5px}
-  footer .wrap{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:baseline;max-width:1020px}
-  footer .copy{margin-left:auto}
+  .foot{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:baseline}
+  @media(max-width:640px){.foot>span:nth-child(2){flex-basis:100%}} 
+  .brand-mini{font-family:var(--serif);letter-spacing:.35em;color:var(--on-navy);font-weight:600} 
+  footer a{color:var(--on-navy-muted);text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -228,10 +230,11 @@
 </main>
 
 <footer>
-  <div class="wrap">
-    <a class="brand" href="./"><span class="kanji">窓灯</span><span class="latin">MADOAKARI</span></a>
-    <span><a href="./donation.html">寄付活動</a></span>
-    <span class="copy">© 窓灯 MADOAKARI</span>
+  <div class="wrap foot">
+    <span class="brand-mini">窓灯 MADOAKARI</span>
+    <span>運営：有限会社新都環境設計</span>
+    <span><a href="./" style="padding:8px 4px">トップへ戻る</a></span>
+    <span><a href="./donation.html" style="padding:8px 4px">寄付活動</a></span>
   </div>
 </footer>
 </body>

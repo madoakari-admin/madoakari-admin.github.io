@@ -49,7 +49,7 @@
   nav a[aria-current="page"]{color:#fff}
   nav a.cta{color:var(--navy-2);background:var(--amber-soft);border-radius:999px;
             padding:8px 16px;font-weight:700;margin-left:6px;align-self:center}
-  @media (max-width:640px){ nav a:not(.cta):not([aria-current="page"]){display:none} }
+  @media (max-width:640px){ nav a:not(.cta){display:none} .brand{flex-shrink:0;white-space:nowrap} .bar{gap:12px} }
   .hero{background:linear-gradient(180deg,var(--navy-2) 0%,var(--navy) 100%);color:var(--on-navy)}
   .hero-in{padding:56px 0 60px}
   .hero .place{font-size:13px;letter-spacing:.3em;color:var(--amber-soft);margin-bottom:16px}
@@ -82,11 +82,14 @@
   .summary .more{margin-top:14px;font-size:13.5px;color:var(--muted)}
   .revision{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);
             color:var(--muted);font-size:13.5px}
-  footer{background:var(--navy-2);color:var(--on-navy-muted);padding:40px 0 32px;font-size:13.5px}
-  .foot{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:baseline;max-width:1020px}
-  @media(max-width:640px){.foot>span:nth-child(2){flex-basis:100%}} 
+  footer{background:var(--navy-2);color:var(--on-navy-muted);padding:40px 0 36px;font-size:13.5px}
+  .foot{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:baseline}
+  @media(max-width:640px){.foot>span:nth-child(2){flex-basis:100%}.foot-links{flex-basis:100%}} 
   .brand-mini{font-family:var(--serif);letter-spacing:.35em;color:var(--on-navy);font-weight:600} 
-  footer a{color:var(--on-navy-muted);text-underline-offset:3px}
+  .foot-links{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline}
+footer a{color:var(--on-navy-muted);text-decoration:underline;text-underline-offset:3px;padding:8px 4px}
+footer a:hover{color:#fff}
+footer a:focus-visible{color:#fff;outline:2px solid #fff;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -233,8 +236,7 @@
   <div class="wrap foot">
     <span class="brand-mini">窓灯 MADOAKARI</span>
     <span>運営：有限会社新都環境設計</span>
-    <span><a href="./" style="padding:8px 4px">トップへ戻る</a></span>
-    <span><a href="./donation.html" style="padding:8px 4px">寄付活動</a></span>
+    <span class="foot-links"><a href="./">トップ</a><a href="./donation.html">寄付活動</a><a href="./cancel-policy.html">キャンセルポリシー</a></span>
   </div>
 </footer>
 </body>

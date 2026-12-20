@@ -51,7 +51,7 @@
   nav a:hover,nav a[aria-current="page"]{color:#fff}
   nav a.cta{color:var(--navy-2);background:var(--amber-soft);border-radius:999px;
             padding:8px 16px;font-weight:700;margin-left:6px;align-self:center}
-  @media (max-width:640px){ nav a:not(.cta):not([aria-current="page"]){display:none} }
+  @media (max-width:640px){ nav a:not(.cta){display:none} .brand{flex-shrink:0;white-space:nowrap} .bar{gap:12px} }
 
   .hero{background:linear-gradient(180deg,var(--navy-2) 0%,var(--navy) 78%,#1d2c4a 100%);
         color:var(--on-navy);overflow:hidden}
@@ -135,12 +135,14 @@
   .contact .mail{font-size:15px;margin-top:18px;color:var(--muted)}
   .contact .mail a{color:var(--amber);font-weight:700;text-decoration:none}
 
-  footer{background:var(--navy-2);color:var(--on-navy-muted);padding:44px 0 36px;font-size:13.5px}
-  footer .wrap{display:flex;flex-wrap:wrap;gap:18px 36px;align-items:baseline}
-  footer .brand .kanji{font-size:18px}
-  footer nav{margin-left:0}
-  footer .copy{margin-left:auto}
-  @media (max-width:640px){ footer .copy{margin-left:0} }
+  footer{background:var(--navy-2);color:var(--on-navy-muted);padding:40px 0 36px;font-size:13.5px}
+  .foot{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:baseline}
+  @media(max-width:640px){.foot>span:nth-child(2){flex-basis:100%}.foot-links{flex-basis:100%}}
+  .brand-mini{font-family:var(--serif);letter-spacing:.35em;color:var(--on-navy);font-weight:600}
+  .foot-links{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline}
+  footer a{color:var(--on-navy-muted);text-decoration:underline;text-underline-offset:3px;padding:8px 4px}
+footer a:hover{color:#fff}
+footer a:focus-visible{color:#fff;outline:2px solid #fff;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -364,15 +366,10 @@
 </main>
 
 <footer>
-  <div class="wrap">
-    <a class="brand" href="./"><span class="kanji">窓灯</span><span class="latin">MADOAKARI</span></a>
-    <nav aria-label="フッターメニュー">
-      <a href="./">トップ</a>
-      <a href="./donation.html" aria-current="page">寄付活動</a> <a href="./cancel-policy.html">キャンセルポリシー</a>
-      <a href="./#faq">よくある質問</a>
-      <a href="./#contact">相談する</a>
-    </nav>
-    <p class="copy">運営：有限会社新都環境設計</p>
+  <div class="wrap foot">
+    <span class="brand-mini">窓灯 MADOAKARI</span>
+    <span>運営：有限会社新都環境設計</span>
+    <span class="foot-links"><a href="./">トップ</a><a href="./donation.html">寄付活動</a><a href="./cancel-policy.html">キャンセルポリシー</a></span>
   </div>
 </footer>
 

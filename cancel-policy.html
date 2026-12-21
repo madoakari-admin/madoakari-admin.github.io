@@ -82,7 +82,7 @@
   .summary .more{margin-top:14px;font-size:13.5px;color:var(--muted)}
   .revision{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);
             color:var(--muted);font-size:13.5px}
-  footer{background:var(--navy-2);color:var(--on-navy-muted);padding:40px 0 36px;font-size:13.5px}
+  .line-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:16px;padding:12px 26px;border-radius:999px;background:#06c755;color:#fff;text-decoration:none;font-weight:700;font-size:15px}.line-btn:hover,.line-btn:focus-visible{background:#05a648;color:#fff}footer{background:var(--navy-2);color:var(--on-navy-muted);padding:40px 0 36px;font-size:13.5px}
   .foot{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:baseline}
   @media(max-width:640px){.foot>span:nth-child(2){flex-basis:100%}.foot-links{flex-basis:100%}} 
   .brand-mini{font-family:var(--serif);letter-spacing:.35em;color:var(--on-navy);font-weight:600} 
@@ -95,15 +95,15 @@ footer a:focus-visible{color:#fff;outline:2px solid #fff;outline-offset:2px}
 <body>
 <header>
   <div class="bar">
-    <a class="brand" href="./" aria-label="窓灯 MADOAKARI トップへ">
+    <a class="brand" href="./" aria-label="窓灯 トップへ">
       <span class="kanji">窓灯</span><span class="latin">MADOAKARI</span>
     </a>
-    <nav aria-label="メニュー">
+    <nav aria-label="メインナビゲーション">
       <a href="./#services">できること</a>
       <a href="./#day">当日の流れ</a>
       <a href="./#price">料金の目安</a>
       <a href="./donation.html">寄付活動</a>
-      <a href="./cancel-policy.html" aria-current="page">キャンセルポリシー</a>
+      <a href="./#restaurant">飲食店の方へ</a>
       <a class="cta" href="./#contact">相談する</a>
     </nav>
   </div>
@@ -224,7 +224,7 @@ footer a:focus-visible{color:#fff;outline:2px solid #fff;outline-offset:2px}
         <li>人数の見込みが最少催行人数に届かない可能性がある場合は、早めにご相談ください。判断を前倒しして中止を決めることも可能です。</li>
         <li>幹事都合で開催を取りやめる場合、参加者への返金は窓灯が行います。会場の取消料などが発生する場合は、事前の取り決めに基づきご負担をお願いすることがあります。</li>
       </ul>
-      <div class="note"><strong>ご相談は公式LINEへ。</strong>キャンセルや代理参加のご連絡も、公式LINEで受け付けています。</div>
+      <div class="note"><strong>ご相談は公式LINEへ。</strong>キャンセルや代理参加のご連絡も、公式LINEで受け付けています。<br><a class="line-btn" href="https://line.me/R/ti/p/%40553rywwi" target="_blank" rel="noopener">LINEで相談する</a></div>
     </section>
 
     <p class="revision">本ポリシーは予告なく改定する場合があります。改定前に申し込まれた方には、申込時点の内容を適用します。<br />制定：2026年12月20日</p>

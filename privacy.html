@@ -19,11 +19,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#16233c;--navy-2:#0e1830;--amber:#f0a63c;--amber-2:#d97c1e;--ink:#20242b;--sub:#5a616b;--bg:#fdfcf9;--surface:#ffffff;--line:#e6e1d6;--band:#f6f1e7;--on-navy:#ffffff;--on-navy-sub:#c9d2e0;--radius:14px}
+:root{--navy:#16233c;--navy-2:#0e1830;--amber:#f0a63c;--amber-2:#d97c1e;--ink:#20242b;--sub:#5a616b;--bg:#fdfcf9;--surface:#ffffff;--line:#e6e1d6;--band:#f6f1e7;--on-navy:#ffffff;--on-navy-sub:#c9d2e0;--radius:14px;--serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;--sans:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}
 @media(prefers-color-scheme:dark){:root{--ink:#e8ebf0;--sub:#a9b2bf;--bg:#12161f;--surface:#1a2030;--line:#2c3447;--band:#1d2436}}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;font-size:16px}
-h1,h2,h3,.brand,.brand-mini{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.9;font-size:16px}
+h1,h2,h3,.brand,.brand-mini{font-family:var(--serif)}
 a{color:inherit}
 .wrap{max-width:860px;margin:0 auto;padding:0 22px}
 header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--navy-2) 92%,transparent);backdrop-filter:blur(8px);color:#f3ecdf}
@@ -54,25 +54,25 @@ th,td{padding:14px 18px;border-bottom:1px solid var(--line);text-align:left;vert
 th{background:var(--band);font-weight:700}
 tr:last-child th,tr:last-child td{border-bottom:none}
 .revision{color:var(--sub);font-size:14px;margin-top:36px}
-footer{background:var(--navy-2);color:var(--on-navy-sub);padding:38px 0 42px;font-size:13px}
-.foot{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
-.brand-mini{color:#fff;font-size:17px;letter-spacing:.28em;font-weight:700}
-.foot-links{display:flex;flex-wrap:wrap;gap:6px 20px}
-footer a{text-decoration:underline;text-underline-offset:3px}
+.line-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:16px;padding:12px 26px;border-radius:999px;background:#06c755;color:#fff;text-decoration:none;font-weight:700;font-size:15px}.line-btn:hover,.line-btn:focus-visible{background:#05a648;color:#fff}footer{background:var(--navy-2);color:var(--on-navy-sub);padding:40px 0 36px;font-size:13.5px}
+.foot{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:baseline}
+.brand-mini{font-family:var(--serif);letter-spacing:.35em;color:var(--on-navy);font-weight:600}
+.foot-links{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline}
+footer a{color:var(--on-navy-sub);text-decoration:underline;text-underline-offset:3px;padding:8px 4px}footer a:hover,footer a:focus-visible{color:#fff}
 @media(max-width:820px){nav a:not(.cta){display:none}}
-@media(max-width:640px){nav a:not(.cta){display:none}.brand{flex-shrink:0;white-space:nowrap}.bar{gap:8px;padding:0 16px}.foot-links{gap:4px 18px}footer a{padding:8px 0}th,td{display:block;width:auto}th{border-bottom:none;padding-bottom:4px}td{padding-top:4px}}
+@media(max-width:640px){nav a:not(.cta){display:none}.brand{flex-shrink:0;white-space:nowrap}.bar{gap:8px;padding:0 16px}.foot>span:nth-child(2){flex-basis:100%}.foot-links{flex-basis:100%}th,td{display:block;width:auto}th{border-bottom:none;padding-bottom:4px}td{padding-top:4px}}
 </style>
 </head>
 <body>
 <header>
 <div class="bar">
-<a class="brand" href="./">窓灯<small>MADOAKARI</small></a>
-<nav>
+<a class="brand" href="./" aria-label="窓灯 トップへ">窓灯<small>MADOAKARI</small></a>
+<nav aria-label="メインナビゲーション">
 <a href="./#services">できること</a>
 <a href="./#day">当日の流れ</a>
 <a href="./#price">料金の目安</a>
 <a href="./donation.html">寄付活動</a>
-<a href="./cancel-policy.html">キャンセルポリシー</a>
+<a href="./#restaurant">飲食店の方へ</a>
 <a class="cta" href="./#contact">相談する</a>
 </nav>
 </div>
@@ -152,7 +152,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 <p class="kicker">08</p>
 <h2>改定</h2>
 <p>本ポリシーは、法令の変更やサービス内容の変更に応じて改定する場合があります。重要な変更がある場合は、このページでお知らせします。</p>
-<div class="note"><strong>ご相談は公式LINEへ。</strong>個人情報の取り扱いに関するご質問も、公式LINEまたはメールで受け付けています。</div>
+<div class="note"><strong>ご相談は公式LINEへ。</strong>個人情報の取り扱いに関するご質問も、公式LINEまたはメールで受け付けています。<br><a class="line-btn" href="https://line.me/R/ti/p/%40553rywwi" target="_blank" rel="noopener">LINEで相談する</a></div>
 <p class="revision">制定：2026年12月20日</p>
 </section>
 </div>
@@ -161,7 +161,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 <div class="wrap foot">
 <span class="brand-mini">窓灯 MADOAKARI</span>
 <span>運営：有限会社新都環境設計</span>
-<span class="foot-links"><a href="./">トップ</a><a href="./donation.html">寄付活動</a><a href="./cancel-policy.html">キャンセルポリシー</a><a href="./privacy.html">プライバシーポリシー</a><a href="./tokushoho.html">特定商取引法に基づく表記</a></span>
+<span class="foot-links"><a href="./">トップ</a><a href="./donation.html">寄付活動</a><a href="./#restaurant">飲食店の方へ</a><a href="./privacy.html">プライバシーポリシー</a><a href="./tokushoho.html">特定商取引法に基づく表記</a></span>
 </div>
 </footer>
 </body>

@@ -152,6 +152,37 @@
   .sim .note{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.7}
   @media (max-width:760px){ .price-grid{grid-template-columns:1fr;gap:30px} }
 
+  /* includes */
+  .includes{margin-top:52px;border-top:1px solid var(--line);padding-top:36px}
+  .includes h3{font-size:20px;margin-bottom:8px}
+  .includes .lead-in{color:var(--muted);font-size:14.5px;margin-bottom:22px}
+  .include-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px 26px}
+  .include-list li{position:relative;padding-left:30px;font-size:15px;line-height:1.7}
+  .include-list li::before{content:"✓";position:absolute;left:0;top:0;color:var(--amber);font-weight:700}
+  .include-list li small{display:block;color:var(--muted);font-size:13px}
+  .includes .note{margin-top:20px;font-size:13px;color:var(--muted)}
+  @media (max-width:900px){ .include-list{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:560px){ .include-list{grid-template-columns:1fr} }
+
+  /* organizer todo */
+  .organizer{margin-top:52px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:30px 28px}
+  .organizer h3{font-size:20px;margin-bottom:6px}
+  .organizer .lead-in{color:var(--muted);font-size:14.5px;margin-bottom:20px}
+  .todo-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .todo-list li{border-top:3px solid var(--amber-soft);padding-top:14px;font-weight:700;font-size:16px}
+  .todo-list li p{font-weight:400;color:var(--muted);font-size:13.5px;line-height:1.75;margin-top:6px}
+  .organizer .no-list{margin-top:24px;padding-top:20px;border-top:1px dashed var(--line);font-size:15px}
+  .organizer .no-list strong{color:var(--amber)}
+  @media (max-width:700px){ .todo-list{grid-template-columns:1fr} }
+
+  /* assurance */
+  .assurance{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .assure{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:30px 28px}
+  .assure h3{font-size:19px;margin-bottom:10px}
+  .assure p{color:var(--muted);font-size:14.5px}
+  .assure p a{color:var(--amber);font-weight:700;text-decoration:none}
+  @media (max-width:700px){ .assurance{grid-template-columns:1fr} }
+
   /* steps */
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:step}
   .step{border-top:3px solid var(--amber-soft);padding-top:18px}
@@ -395,6 +426,22 @@ footer a:focus-visible{color:#fff;outline:2px solid #fff;outline-offset:2px}
           <p class="note">1人6,500〜7,000円で計算した目安です。正式なお見積もりは、会場と内容を決めてからご提示します。</p>
         </div>
       </div>
+      <div class="includes">
+        <h3>会費に含まれるもの</h3>
+        <p class="lead-in">1人6,500〜7,000円の中身です。飲食代のほかに、当日までの段取りと当日の運営が含まれます。</p>
+        <ul class="include-list">
+          <li>会場探しと、お店との調整・交渉</li>
+          <li>参加者への案内と、出欠の回収</li>
+          <li>会費の事前集金<small>当日のお金のやり取りはありません</small></li>
+          <li>当日の受付<small>ネームプレートの配布まで</small></li>
+          <li>司会・進行</li>
+          <li>席替えの声かけ</li>
+          <li>集合写真の撮影と、その場で印刷してお渡し</li>
+          <li>エンディングムービーの制作と上映</li>
+          <li>二次会の段取り</li>
+        </ul>
+        <p class="note">※当日の写真・動画データは、会場のQRコードから支援購入できます（購入金の20%は寄付団体へ）。こちらは会費とは別のお支払いです。</p>
+      </div>
     </div>
   </section>
 
@@ -414,6 +461,37 @@ footer a:focus-visible{color:#fff;outline:2px solid #fff;outline-offset:2px}
           <p>参加者への案内文面から出欠回収、会費の事前決済まで窓灯がサポートします。</p></div>
         <div class="step"><span class="no">STEP 4</span><h3>当日運営</h3>
           <p>受付・進行・撮影・エンディング・集合写真のお渡し、二次会への案内まで。幹事は参加者として楽しんでください。</p></div>
+      </div>
+      <div class="organizer">
+        <h3>幹事にお願いするのは、この3つだけです</h3>
+        <p class="lead-in">残りの段取りは、上のステップのとおり窓灯が進めます。</p>
+        <ol class="todo-list">
+          <li>窓灯へ相談する<p>「やりたい」という気持ちと、学年・規模感・時期のイメージだけ聞かせてください。</p></li>
+          <li>最初の案内を、みんなに回す<p>案内文面は窓灯が用意します。幹事からは、最初の声かけだけお願いします。</p></li>
+          <li>当日は、参加者として楽しむ<p>受付も進行も窓灯が担います。久しぶりの再会を、どうぞ真ん中で楽しんでください。</p></li>
+        </ol>
+        <p class="no-list"><strong>名簿はいりません。</strong>同級生の名簿や連絡先リストを集めて、渡していただく必要はありません。個人情報のお預かりは、必要最小限にとどめます。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 安心の仕組み -->
+  <section id="assurance">
+    <div class="wrap reveal">
+      <div class="sec-head">
+        <p class="kicker">安心の仕組み</p>
+        <h2>お金と情報は、幹事の手を離れます。</h2>
+        <p>幹事がいちばん気をもむのは、お金の扱いと個人情報。その2つは、仕組みの側で窓灯が引き受けます。</p>
+      </div>
+      <div class="assurance">
+        <div class="assure">
+          <h3>幹事がお金を預かりません</h3>
+          <p>会費は、参加者が窓灯へ直接、事前にオンラインで支払います。幹事が集金することも、立て替えることも、未払いを催促することもありません。当日に現金のやり取りも発生しません。</p>
+        </div>
+        <div class="assure">
+          <h3>個人情報は、必要最小限しか持ちません</h3>
+          <p>同級生の名簿や連絡先リストをお預かりすることはありません。窓灯が扱うのは、申込みと決済に必要な情報だけです。保管の考え方は<a href="./privacy.html">プライバシーポリシー</a>にまとめています。</p>
+        </div>
       </div>
     </div>
   </section>
@@ -481,7 +559,7 @@ footer a:focus-visible{color:#fff;outline:2px solid #fff;outline-offset:2px}
   <section class="contact" id="contact">
     <div class="wrap reveal">
       <h2>まずは、気軽に相談してください。</h2>
-      <p>同窓会の幹事を任された方も、提携に興味のある飲食店の方も。規模感や時期が決まっていなくても大丈夫です。LINEかメールでお声がけください。</p>
+      <p>同窓会の幹事を任された方も、提携に興味のある飲食店の方も。規模感や時期が決まっていなくても大丈夫です。相談したからといって、しつこい営業はしません。LINEかメールでお声がけください。</p>
       <div class="contact-actions">
         <a class="btn btn-line" href="https://line.me/R/ti/p/%40553rywwi" target="_blank" rel="noopener">LINEで相談する</a>
         <a class="btn btn-outline" href="mailto:madoakari-info@synto.co.jp?subject=%E7%AA%93%E7%81%AF%E3%81%B8%E3%81%AE%E7%9B%B8%E8%AB%87">メールで相談する</a>

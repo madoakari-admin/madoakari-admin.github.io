@@ -90,6 +90,20 @@
 footer a{color:var(--on-navy-muted);text-decoration:underline;text-underline-offset:3px;padding:8px 4px}
 footer a:hover{color:#fff}
 footer a:focus-visible{color:#fff;outline:2px solid #fff;outline-offset:2px}
+
+  /* 問い合わせ（トップページと共通のデザイン） */
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;
+       padding:12px 26px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px}
+  .btn-line{background:#06c755;color:#fff}
+  .btn-line:hover{background:#05a648}
+  .btn-outline{border:1px solid var(--amber);color:var(--amber)}
+  .btn-outline:hover{background:rgba(224,123,57,.08)}
+  .contact-actions{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+  .contact{text-align:center;padding:44px 0 4px;margin-bottom:0}
+  .contact h2{font-size:clamp(25px,4vw,36px);margin-bottom:0}
+  .contact p{color:var(--muted);margin:18px auto 32px;max-width:36em}
+  .contact .mail{font-size:15px;margin-top:18px;color:var(--muted)}
+  .contact .mail a{color:var(--amber);font-weight:700;text-decoration:none;padding:8px 4px}
 </style>
 </head>
 <body>
@@ -224,10 +238,19 @@ footer a:focus-visible{color:#fff;outline:2px solid #fff;outline-offset:2px}
         <li>人数の見込みが最少催行人数に届かない可能性がある場合は、早めにご相談ください。判断を前倒しして中止を決めることも可能です。</li>
         <li>幹事都合で開催を取りやめる場合、参加者への返金は窓灯が行います。会場の取消料などが発生する場合は、事前の取り決めに基づきご負担をお願いすることがあります。</li>
       </ul>
-      <div class="note"><strong>ご相談は公式LINEへ。</strong>キャンセルや代理参加のご連絡も、公式LINEで受け付けています。<br><a class="line-btn" href="https://line.me/R/ti/p/%40553rywwi" target="_blank" rel="noopener">LINEで相談する</a></div>
     </section>
 
     <p class="revision">本ポリシーは予告なく改定する場合があります。改定前に申し込まれた方には、申込時点の内容を適用します。<br />制定：2026年12月20日</p>
+
+    <section class="contact" id="contact">
+      <h2>まずは、気軽に相談してください。</h2>
+      <p>同窓会の幹事を任された方も、提携に興味のある飲食店の方も。規模感や時期が決まっていなくても大丈夫です。相談したからといって、しつこい営業はしません。LINEかメールでお声がけください。</p>
+      <div class="contact-actions">
+        <a class="btn btn-line" href="https://line.me/R/ti/p/%40553rywwi" target="_blank" rel="noopener">LINEで相談する</a>
+        <a class="btn btn-outline" href="mailto:madoakari-info@synto.co.jp?subject=%E7%AA%93%E7%81%AF%E3%81%B8%E3%81%AE%E7%9B%B8%E8%AB%87">メールで相談する</a>
+      </div>
+      <p class="mail"><a href="mailto:madoakari-info@synto.co.jp">madoakari-info@synto.co.jp</a></p>
+    </section>
 
   </div>
 </main>
